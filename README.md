@@ -1,3 +1,2 @@
 # carf-sales-tesla
-Arena AI: https://arena.ai/c/01a25f61-7efc-7f31-840a-f841403fe73e
-Arena AI (ligação mais técnica): https://arena.ai/c/01a260a1-2128-752d-97e7-80dfdec9bc7b
+Arena AI: https://arena.ai/c/01a265d0-f222-70a3-b447-6f1769b922c5
