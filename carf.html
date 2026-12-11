@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena.site — Compra e Venda de CARF's | FLDA</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+            --success: #16a34a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; }
+        
+        /* Navegação */
+        header { background: var(--primary); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; cursor: pointer; }
+        .logo span { color: #60a5fa; }
+        nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        button { cursor: pointer; border: none; border-radius: 6px; padding: 0.5rem 1rem; font-weight: 600; transition: 0.2s; }
+        .btn-nav { background: rgba(255,255,255,0.1); color: white; }
+        .btn-nav:hover, .btn-nav.active { background: var(--accent); }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-outline:hover { background: #f1f5f9; }
+        .btn-danger { background: var(--danger); color: white; }
+
+        /* Layout & Secções */
+        main { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .view { display: none; }
+        .view.active { display: block; }
+        .hero { background: linear-gradient(135deg, #1e293b, #0f172a); color: white; padding: 2.5rem; border-radius: 12px; margin-bottom: 2rem; }
+        .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .badge { display: inline-block; background: #2563eb; color: white; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700; text-transform: uppercase; margin-bottom: 0.75rem; }
+
+        /* Grid de CARF's */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .card-img { height: 180px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #475569; position: relative; }
+        .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+        .card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .card-price { font-size: 1.35rem; font-weight: 800; color: var(--accent); margin: 0.5rem 0; }
+        .specs { font-size: 0.875rem; color: var(--muted); margin-bottom: 1rem; list-style: none; }
+        .specs li { margin-bottom: 0.25rem; }
+        .card-actions { margin-top: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        /* Formulários & Painéis */
+        .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .auth-box { max-width: 420px; margin: 2rem auto; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; }
+        input, select, textarea { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
+        .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+        .tab-btn { background: none; color: var(--muted); padding: 0.4rem 0.75rem; }
+        .tab-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); border-radius: 0; }
+
+        /* API & Mapa */
+        .api-box { background: #f1f5f9; border-left: 4px solid var(--accent); padding: 1rem; border-radius: 6px; margin-top: 1rem; font-size: 0.9rem; }
+        .map-container { width: 100%; height: 320px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-top: 1rem; }
+        iframe { width: 100%; height: 100%; border: 0; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 1rem; z-index: 200; }
+        .modal.open { display: flex; }
+        .modal-content { background: white; padding: 1.5rem; border-radius: 10px; max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; }
+
+        /* Rodapé */
+        footer { background: var(--primary); color: #cbd5e1; padding: 2rem; margin-top: 4rem; font-size: 0.875rem; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        footer h4 { color: white; margin-bottom: 0.5rem; }
+        .alert { padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.875rem; display: none; }
+        .alert.show { display: block; }
+        .alert-info { background: #dbeafe; color: #1e40af; }
+        .alert-success { background: #dcfce7; color: #166534; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="switchView('catalogo')">Arena<span>.site</span></div>
+    <nav>
+        <button class="btn-nav active" id="nav-catalogo" onclick="switchView('catalogo')">CARF's Disponíveis</button>
+        <button class="btn-nav" id="nav-localizacao" onclick="switchView('localizacao')">Localização (FLDA)</button>
+        <button class="btn-nav" id="nav-cliente" onclick="switchView('cliente')">Área de Clientes</button>
+        <button class="btn-nav" id="nav-admin" onclick="switchView('admin')">Área de Administradores</button>
+    </nav>
+</header>
+
+<main>
+    <!-- 1. CATÁLOGO DE CARF'S -->
+    <section id="view-catalogo" class="view active">
+        <div class="hero">
+            <span class="badge">Stand Oficial • FLDA</span>
+            <h1>Compra e Venda de CARF's</h1>
+            <p>Escolha o seu próximo CARF com verificação oficial de matrícula, número de chassis (VIN) e localização exata na FLDA.</p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+            <h2 id="contador-carfs">A carregar CARF's...</h2>
+            <button class="btn-outline" onclick="abrirModalMatriculaz('')">🔍 Consultar Matrícula / VIN (MatriculAZ.pt)</button>
+        </div>
+
+        <div class="grid" id="lista-carfs"></div>
+    </section>
+
+    <!-- 2. LOCALIZAÇÃO & CONTACTO FLDA (GOOGLE MAPS) -->
+    <section id="view-localizacao" class="view">
+        <div class="panel">
+            <h2>Onde estão os CARF's — Instalações FLDA</h2>
+            <p style="color:var(--muted); margin-bottom:1rem;">Todos os nossos CARF's encontram-se disponíveis para visita e entrega presencial na morada oficial abaixo.</p>
+            
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-bottom:1rem;">
+                <div class="api-box">
+                    <strong>📍 Morada Oficial (FLDA):</strong><br>
+                    Estrada dos Luízes, 17<br>
+                    2070-388 (FLDA)
+                </div>
+                <div class="api-box">
+                    <strong>👤 Responsável / Proprietário:</strong><br>
+                    Filipe Pereira<br>
+                    NIF: 274897466<br>
+                    Tel: <a href="tel:+351928037083">928 037 083</a><br>
+                    Email: <a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+                <a href="https://google.com" target="_blank" rel="noopener">
+                    <button class="btn-primary">Abrir Direções no Google Maps ↗</button>
+                </a>
+            </div>
+
+            <!-- Mapa Google Maps Incorporado -->
+            <div class="map-container">
+                <iframe 
+                    title="Mapa FLDA - Estr. Luizes 17, 2070-388"
+                    loading="lazy" 
+                    allowfullscreen 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://google.com">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PORTAL DE CLIENTES (LOGIN / REGISTO / ESQUECE PASSE) -->
+    <section id="view-cliente" class="view">
+        <div id="cliente-auth-container" class="panel auth-box">
+            <span class="badge">Acesso Clientes</span>
+            <h2>Área de Clientes</h2>
+            <p style="font-size:0.875rem; color:var(--muted); margin-bottom:1rem;">Aceda para reservar um CARF, guardar favoritos ou pedir proposta.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchAuthTab('cliente', 'login', this)">Entrar</button>
+                <button class="tab-btn" onclick="switchAuthTab('cliente', 'registo', this)">Criar Conta</button>
+                <button class="tab-btn" onclick="switchAuthTab('cliente', 'recuperar', this)">Esqueci a Passe</button>
+            </div>
+
+            <div id="cliente-alert" class="alert alert-info"></div>
+
